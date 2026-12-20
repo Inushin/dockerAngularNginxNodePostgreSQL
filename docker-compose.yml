@@ -28,10 +28,10 @@ services:
       - db
   db:
     container_name: postgres
-    image: postgres:14
+    image: postgres:19-alpine
     volumes:
       - ./db:/docker-entrypoint-initdb.d/
-      - ./pgdata:/var/lib/postgres/data
+      - ./pgdata:/var/lib/postgresql
     ports:
       - "5432:5432"
     environment:
