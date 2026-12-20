@@ -1,4 +1,4 @@
-# 🐳 Docker + Angular 15 Boilerplate + Nginx + NodeJS (Sequelize) + PostgreSQL 14 🐳
+# 🐳 Docker + Angular 22 Boilerplate + Nginx + Node.js 26 (Express + Sequelize) + PostgreSQL 19 🐳
 
 ![repo_logo](https://user-images.githubusercontent.com/57062736/175810561-b5128e39-a71e-49cc-984d-7a9f5e3841d4.png)
 
@@ -8,14 +8,14 @@ If you find this useful, remember about giving a start ⭐ to this repo or share
 
 ![docker_facebook_share](https://user-images.githubusercontent.com/57062736/139103227-36f3cb32-c3c1-4158-b99e-25a31e955f44.png)
 
-This is a complete stack for running builded Angular App into Docker containers using docker compose tool, with a proxy Nginx between front and back (conected to the DB container with Sequelize ORM).
+This is a complete stack for running a built Angular app in Docker containers using Docker Compose, with an Nginx proxy between frontend and backend (connected to the database container with Sequelize ORM).
 
 It is composed by 4 containers:
 
-- `angularfrontend`, the one that runs the builded Angular APP in a container with Node and Nginx.
-- `nodebackend`, a container with node runing and the ORM Sequelize conected to the "postgres" container.
+- `angularfrontend`, which builds the Angular app with Node.js 26 and serves it with Nginx.
+- `nodebackend`, a container running Node.js 26, Express 5 and Sequelize, connected to the `postgres` container.
 - `middlenginx` that handles the request with a proxy configuration, linking front and back.
-- `postgres` storing the PostgreSQL 14 databases.
+- `postgres` storing the PostgreSQL 19 databases.
 
 ## Installation ⌨
 
@@ -25,7 +25,7 @@ It is composed by 4 containers:
 
 1. Clone this rep.
 
-2. Edit the `docker-compose.yml` with your DB information. Notice that the configuration for the Postgres database, has information for another user and DB. In the `01-init.sh` file, that is in `db` dir, there is a configuration for adding the password `postgres` to the postgres user and creating a new DB, called `docker` with a new user with the same name and password. Change if you need to. Apart from this, modifies the `ph_hba.conf` adding `host all all 0.0.0.0/0 md5` so there is no problems with the conection of the database and the users.
+2. Edit the database settings in `docker-compose.yml` and `db/01-init.sh` if needed. The default configuration creates a `docker` database and user (both with the sample password `docker`). Change these sample credentials before using the stack outside local development. If upgrading an existing PostgreSQL 14 database, migrate it with `pg_dump`/`pg_restore` or `pg_upgrade` first; do not reuse the old data directory directly.
 
 3. Run `docker compose up` to check that everything runs correctly. If there it no errors, stop (`ctrl+C`) and delete containers with `docker compose down`. Now you can run it with `docker compose up -d`. This will run it in the background.
 
@@ -75,7 +75,7 @@ It is composed by 4 containers:
 
 ### Docker Compose V2 installation
 
-For this repo, DockerComposeV2 was used, so that is why we use `docker compose` instead of `docker-compose`. If you are using DockerComposeV1, have this in mind.
+This repo uses Docker Compose V2, so the command is `docker compose` instead of `docker-compose`.
 
 1. Run `sudo apt-get install docker-compose-plugin`
 
@@ -93,4 +93,5 @@ If you find any bug or just want to give your feedback (remember the ⭐ ^^), **
 
 - [v1.0](https://github.com/Inushin/dockerAngularNginxNodePostgreSQL/tree/v1.0) - Repository created - 26/06/2022
 - [v2.0](https://github.com/Inushin/dockerAngularNginxNodePostgreSQL/tree/v2.0) - Update to Angular 15 - 20/04/2023
-- [v2.1 - Current](https://github.com/Inushin/dockerAngularNginxNodePostgreSQL/tree/v2.1) - Update Dockerfiles and Node to Node 18.16 (Alpine) - 13/05/2023
+- [v2.1](https://github.com/Inushin/dockerAngularNginxNodePostgreSQL/tree/v2.1) - Update Dockerfiles and Node to Node 18.16 (Alpine) - 13/05/2023
+- Current - Update to Angular 22, Node.js 26, Express 5 and PostgreSQL 19 - 20/12/2026.
